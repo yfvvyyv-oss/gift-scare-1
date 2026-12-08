@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Подарок 🎁</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1a1a2e;
+    font-family: Arial, sans-serif;
+  }
+  .gift {
+    font-size: 120px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .gift:hover { transform: scale(1.2); }
+  .scare {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: black;
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+  }
+  .scare img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .text {
+    color: white;
+    margin-top: 20px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="gift" onclick="scare()">🎁</div>
+<div class="text">Нажми, чтобы открыть</div>
+
+<div class="scare" id="scareBox">
+  <img src="scare.jpg" id="scareImg">
+</div>
+
+<audio id="scareSound" src="scare.mp3"></audio>
+
+<script>
+function scare() {
+  document.getElementById('scareBox').style.display = 'flex';
+  document.getElementById('scareSound').play();
+  setTimeout(() => {
+    document.getElementById('scareBox').style.display = 'none';
+  }, 3000);
+}
+</script>
+
+</body>
+</html>   
